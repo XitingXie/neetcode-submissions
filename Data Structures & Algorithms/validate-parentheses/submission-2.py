@@ -1,0 +1,24 @@
+
+class Solution:
+    def isValid(self, s: str) -> bool:
+        if s == "":
+            return True
+        
+        if len(s) % 2 == 1:
+            return False
+        
+        parentheses = {']':'[','}':'{',')':'('}
+
+        t = []
+
+        for c in s:
+            if not t or c not in parentheses:
+                t.append(c)
+            else:
+                if t:
+                    if t[-1] != parentheses[c]:
+                        return False
+                    t.pop()
+
+        
+        return len(t) == 0
